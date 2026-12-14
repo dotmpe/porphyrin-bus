@@ -1,0 +1,24 @@
+(E) 2026-12-14 - Explicit schema-agnostic relay and capability directory for cross-app bridges (0.2+) +porphyrin-bus +doc-atlas +atlas-simmap @Design @Schema
+  Keep `porphyrin-bus` an **explicit schema-agnostic relay and capability directory** (Plan 9 plumber model) rather than hardcoding schema-to-URL translation tables inside the hub.
+
+  ### Schema-aware bridge design
+
+  1. **Dual envelope (`url` + optional `resource` payload):** Keep `url` as the universal lowest-common-denominator target for same-site browsers (`doc-atlas`), and attach optional structured context on `navigate` / `focus` commands:
+     - `resource: { realm, path, schema, fs_path, tags }` (for example exposed via `<meta name="atlas:schema">` / `data-*` attributes in `doc-atlas` and picked up by `client.js`).
+     - Same-site heads follow `url` directly with zero adapter code; alternate viewers inspect `resource.schema`, `realm`, and `path` first.
+  2. **Cancelable `porphyrin:command` + per-head policy:** Dispatch `porphyrin:command` with `{ cancelable: true }` so per-app adapters can call `ev.preventDefault()` and update in-place instead of calling `window.location.assign(url)`. Add per-head fallback policy (`follow` fallback vs `pinned` / `accept_schemas` for dedicated wallboards that ignore non-matching schemas).
+  3. **Head capability declarations at `/announce`:** Allow bridge clients to declare `{ app, schemas, handles, pinned }` alongside `role`, `group`, and `label` (mirroring `/services` `scope` + `schemas`) via `data-pbus-*` attributes or `PorphyrinBus.registerAdapter(...)`. Ring Console and controllers can then display each head's viewer and route either by `group` or by declared schema capability.
+  4. **Thin per-app adapters:** Keep viewer/schema translation (~15-30 lines of JS consuming `window.PorphyrinBus`) inside each bridge client so adding new viewers never requires changes to the hub.
+
+  ### Reference cross-app case: `atlas-simmap`
+
+  - `atlas-simmap` is a single-page HTML5 Canvas app at `/` (`:7027`), outside `doc-atlas`'s `/<realm>/<path>` URL namespace, though `WORLD.buildings` already stores each building's `b.url` (`doc-atlas` path).
+  - **As `controller`:** Load `client.js`, support host-relative `--atlas-url :7026`, and call `PorphyrinBus.sendNavigate(...)` from building clicks / `#qLink` (without `target="_blank"` blocking `Steer`) so a map tablet can drive `doc-atlas` displays.
+  - **As pinned `display` / `mirror`:** Intercept cancelable `porphyrin:command`, match `new URL(cmd.url).pathname` (or `cmd.resource.realm` + `cmd.resource.path`) against `WORLD.buildings`, and pan/select in-place without navigating away from the map.
+
+  ### Subtasks
+
+  - [ ] Make `porphyrin:command` `CustomEvent` cancelable (`{ detail: cmd, cancelable: true }`) in `client_js.py`
+  - [ ] Support optional `{ app, schemas, handles, pinned }` capability metadata in `/announce` and `BusState`
+  - [ ] Attach optional `resource` metadata (`schema`, `realm`, `path`) to `navigate` commands when declared by the page
+  - [ ] Document `PorphyrinBus.registerAdapter(...)` contract and wire `atlas-simmap` + future schema viewers as reference clients

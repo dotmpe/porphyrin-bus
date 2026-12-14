@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="360" height="250" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">porphyrin-bus logo</title>
+  <desc id="logoDesc">Stick-plot skeletal structure of a porphyrin macrocycle coordinated around the word Bus in narrow Iosevka monospace.</desc>
+  <style>
+    .bg-halo { stroke: #fafbfd; }
+    .bond { stroke: #434c5e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .dbl { stroke: #5e81ac; stroke-width: 1.85; stroke-linecap: round; fill: none; }
+    .coord { stroke: #81a1c1; stroke-width: 1.45; stroke-dasharray: 2.5 4; stroke-linecap: round; fill: none; opacity: 0.82; }
+    .meso-dot { fill: #81a1c1; opacity: 0.85; }
+    .atom {
+      font-family: "Iosevka", "Iosevka Fixed", "Iosevka Term", ui-monospace, monospace;
+      font-stretch: condensed;
+      font-weight: 700;
+      font-size: 12.5px;
+      fill: #5e81ac;
+      stroke: #fafbfd;
+      stroke-width: 4.5px;
+      paint-order: stroke fill;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .bus-word {
+      font-family: "Iosevka", "Iosevka Fixed", "Iosevka Term", ui-monospace, monospace;
+      font-stretch: condensed;
+      font-weight: 700;
+      font-size: 44px;
+      letter-spacing: -0.02em;
+      fill: #2e3440;
+      stroke: #fafbfd;
+      stroke-width: 7px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .bus-rule {
+      stroke: #88c0d0;
+      stroke-width: 2;
+      stroke-linecap: round;
+      opacity: 0.85;
+    }
+    @media (prefers-color-scheme: dark) {
+      .bond { stroke: #d8dee9; }
+      .dbl { stroke: #88c0d0; }
+      .coord { stroke: #8fbcbb; }
+      .meso-dot { fill: #8fbcbb; }
+      .atom { fill: #88c0d0; stroke: #2e3440; }
+      .bus-word { fill: #eceff4; stroke: #2e3440; }
+      .bus-rule { stroke: #88c0d0; }
+    }
+  </style>
+
+  <!-- Central coordination lines connecting the 4 nitrogen donors to the Bus hub -->
+  <g class="coord">
+    <line x1="180" y1="92" x2="180" y2="104" />
+    <line x1="213" y1="125" x2="202" y2="125" />
+    <line x1="180" y1="158" x2="180" y2="146" />
+    <line x1="147" y1="125" x2="158" y2="125" />
+  </g>
+
+  <!-- Outer porphyrin skeleton (4 pyrroles + 4 meso methine bridges) -->
+  <g class="bond">
+    <!-- North pyrrole + meso arms -->
+    <polyline points="130,75 155,67 165,39 195,39 205,67 230,75" />
+    <polyline points="155,67 180,83 205,67" />
+
+    <!-- East pyrrole + meso arms -->
+    <polyline points="230,75 238,100 266,110 266,140 238,150 230,175" />
+    <polyline points="238,100 222,125 238,150" />
+
+    <!-- South pyrrole + meso arms -->
+    <polyline points="230,175 205,183 195,211 165,211 155,183 130,175" />
+    <polyline points="205,183 180,167 155,183" />
+
+    <!-- West pyrrole + meso arms -->
+    <polyline points="130,175 122,150 94,140 94,110 122,100 130,75" />
+    <polyline points="122,150 138,125 122,100" />
+  </g>
+
+  <!-- 11 conjugated Kekule double bonds -->
+  <g class="dbl">
+    <line x1="161" y1="64" x2="168" y2="45" />
+    <line x1="192" y1="45" x2="199" y2="64" />
+    <line x1="227" y1="80" x2="232.5" y2="97" />
+    <line x1="261.5" y1="114" x2="261.5" y2="136" />
+    <line x1="228" y1="126" x2="239" y2="143.5" />
+    <line x1="225" y1="172" x2="207" y2="177.5" />
+    <line x1="191" y1="206.5" x2="169" y2="206.5" />
+    <line x1="153" y1="177.5" x2="135" y2="172" />
+    <line x1="121" y1="143.5" x2="132" y2="126" />
+    <line x1="98.5" y1="136" x2="98.5" y2="114" />
+    <line x1="127.5" y1="97" x2="133" y2="80" />
+  </g>
+
+  <!-- Subtle node accents at the 4 meso vertices -->
+  <g class="meso-dot">
+    <circle cx="230" cy="75" r="2.2" />
+    <circle cx="230" cy="175" r="2.2" />
+    <circle cx="130" cy="175" r="2.2" />
+    <circle cx="130" cy="75" r="2.2" />
+  </g>
+
+  <!-- Donor nitrogen heteroatoms -->
+  <text class="atom" x="180" y="83">NH</text>
+  <text class="atom" x="222" y="125">N</text>
+  <text class="atom" x="180" y="167">NH</text>
+  <text class="atom" x="138" y="125">N</text>
+
+  <!-- Centered narrow Iosevka wordmark -->
+  <line class="bus-rule" x1="152" y1="144" x2="208" y2="144" />
+  <text class="bus-word" x="180" y="124">Bus</text>
+</svg>

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "porphyrin-bus.mpe"
+version = "0.1.0"
+description = "Lightweight LAN HTTP+SSE hub and Zeroconf bridge for synchronized multi-head browser views"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+porphyrin-bus = "porphyrin_bus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src/py"]
+
+[tool.pytest.ini_options]
+testpaths = ["test/porphyrin_bus"]
+pythonpath = ["src/py"]
