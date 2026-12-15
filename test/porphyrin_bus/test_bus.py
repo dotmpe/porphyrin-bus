@@ -10,7 +10,9 @@ from urllib.request import Request, urlopen
 
 import pytest
 
+from porphyrin_bus import __version__
 from porphyrin_bus.avahi import parse_avahi_line
+import porphyrin_bus.cli as cli_mod
 from porphyrin_bus.cli import main as cli_main
 from porphyrin_bus.client_js import render_client_js
 from porphyrin_bus.server import PorphyrinServer
@@ -195,3 +197,14 @@ def test_live_http_sse_server_and_cli(capsys) -> None:
         srv.shutdown()
         srv.server_close()
         srv_thread.join(timeout=2.0)
+
+
+def test_cli_version_output(capsys, monkeypatch) -> None:
+    with pytest.raises(SystemExit) as exc:
+        cli_main(["-V"])
+    assert exc.value.code == 0
+    out = capsys.readouterr().out.strip()
+    assert out.startswith(f"porphyrin-bus {__version__} (v0.1.0")
+
+    monkeypatch.setattr(cli_mod, "__version__", "0.1.1")
+    assert cli_mod.format_version() == "0.1.1"

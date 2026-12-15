@@ -30,10 +30,10 @@ Using host-relative `":7025"` loads `client.js` from whichever hostname or LAN I
 
 ## Project status and functional description
 
-Atlas the only current third-party, but PBus design is intended to be schema agnostic. See TODO.txt on schema adaption.
+A deployment has one central memory presence (the *daemon*), that serves a Ring Console interface for administration as well as the `client.js` script that connects and sets it up on the bus.
+The bootstrap involves workspacing several same-schema HTTP viewers called "head" (ie. launching same site at each desired node), with an identity, group, and one of the four multihead roles.
 
-A deployment has one memory present process cq. daemon, which serves the Ring Console interface for administration as well as the `client.js` script necessary to establish and setup each end linked via the local bus.
-The bootstrap involves starting several same-schema HTTP viewers cq. heads (ie. launching and workspacing the same site at each desired node), and then identify and group each of those instances and assign it one of the four multihead roles.
+Atlas is the only current third-party, but PBus design is intended to be schema agnostic. See TODO.txt on schema adaption.
 
 ## Roles
 

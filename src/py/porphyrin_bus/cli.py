@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
+import subprocess
 import sys
 import threading
 from typing import Any
@@ -17,6 +19,59 @@ from .state import BusState
 
 
 DEFAULT_BUS_URL = "http://127.0.0.1:7025"
+
+
+def _git_describe() -> str | None:
+    """Return `git describe` output for dev builds inside a git checkout."""
+    if "dev" not in __version__:
+        return None
+    pkg_file = Path(__file__).resolve()
+    if len(pkg_file.parents) <= 3:
+        return None
+    repo_root = pkg_file.parents[3]
+    if not ((repo_root / ".git").exists() and (repo_root / "pyproject.toml").exists()):
+        return None
+    try:
+        res = subprocess.run(
+            ["git", "describe", "--tags", "--dirty", "--always"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            timeout=1.5,
+            check=True,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return res.stdout.strip() or None
+
+
+def format_version() -> str:
+    """Format the CLI version string, appending git describe on dev checkouts."""
+    desc = _git_describe()
+    return f"{__version__} ({desc})" if desc else __version__
+
+
+class _VersionAction(argparse.Action):
+    """Argparse action that computes the version string lazily on -V/--version."""
+
+    def __init__(
+        self,
+        option_strings: list[str],
+        dest: str = argparse.SUPPRESS,
+        default: str = argparse.SUPPRESS,
+        help: str = "show program's version number and exit",
+    ) -> None:
+        super().__init__(option_strings=option_strings, dest=dest, default=default, nargs=0, help=help)
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> None:
+        print(f"{parser.prog} {format_version()}")
+        parser.exit()
 
 
 def _http_json(url: str, *, method: str = "GET", body: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -128,7 +183,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="porphyrin-bus",
         description="Lightweight LAN HTTP+SSE hub and Zeroconf bridge for multi-head browser viewers",
     )
-    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("-V", "--version", action=_VersionAction)
 
     sub = parser.add_subparsers(dest="command", required=True)
 

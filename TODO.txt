@@ -1,4 +1,4 @@
-(E) 2026-12-14 - Explicit schema-agnostic relay and capability directory for cross-app bridges (0.2+) +porphyrin-bus +doc-atlas +atlas-simmap @Design @Schema
+(E) 2026-12-14 - Explicit schema-agnostic relay and capability directory for cross-app bridges (0.1.x/0.2+) +porphyrin-bus +doc-atlas +atlas-simmap @Design @Schema
   Keep `porphyrin-bus` an **explicit schema-agnostic relay and capability directory** (Plan 9 plumber model) rather than hardcoding schema-to-URL translation tables inside the hub.
 
   ### Schema-aware bridge design
